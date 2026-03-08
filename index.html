@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nishan B Poojary | Frontend Developer</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="alternate icon" id="pngFavicon" type="image/png" />
+
+  <!-- iOS / Android -->
+  <link rel="apple-touch-icon" id="appleTouchIcon" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nishan B Poojary" />
+  <meta name="theme-color" content="#C1272D" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- Cricket Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Oswald:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!--
+    The loader is intentionally inline so it appears instantly before JS runs.
+    Reference copy: html/loader.html
+  -->
+  <div id="loader">
+    <canvas id="loaderCanvas"></canvas>
+    <div class="loader-content">
+      <div class="loader-ring" id="loaderRing">
+        <div class="loader-inner">
+          <!-- Cricket ball SVG replaces the "N" letter -->
+          <svg class="loader-ball-svg" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" fill="#C1272D" stroke="#8B0000" stroke-width="2"/>
+            <path d="M30 2 Q37 15 37 30 Q37 45 30 58" stroke="#FDF5E6" stroke-width="2.5" fill="none" opacity="0.6"/>
+            <path d="M30 2 Q23 15 23 30 Q23 45 30 58" stroke="#FDF5E6" stroke-width="2.5" fill="none" opacity="0.6"/>
+            <path d="M2 30 Q15 23 30 23 Q45 23 58 30" stroke="#FDF5E6" stroke-width="2" fill="none" opacity="0.4"/>
+            <path d="M2 30 Q15 37 30 37 Q45 37 58 30" stroke="#FDF5E6" stroke-width="2" fill="none" opacity="0.4"/>
+            <!-- Seam stitches -->
+            <path d="M25 12 Q22 16 25 20" stroke="#FDF5E6" stroke-width="1.5" fill="none" opacity="0.9"/>
+            <path d="M24 24 Q21 28 24 32" stroke="#FDF5E6" stroke-width="1.5" fill="none" opacity="0.9"/>
+            <path d="M25 38 Q22 42 25 46" stroke="#FDF5E6" stroke-width="1.5" fill="none" opacity="0.9"/>
+            <path d="M35 12 Q38 16 35 20" stroke="#FDF5E6" stroke-width="1.5" fill="none" opacity="0.9"/>
+            <path d="M36 24 Q39 28 36 32" stroke="#FDF5E6" stroke-width="1.5" fill="none" opacity="0.9"/>
+            <path d="M35 38 Q38 42 35 46" stroke="#FDF5E6" stroke-width="1.5" fill="none" opacity="0.9"/>
+          </svg>
+          <svg class="loader-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+      </div>
+      <div class="loader-bar-track">
+        <div class="loader-bar-fill" id="loaderBarFill"></div>
+      </div>
+      <p class="loader-typed"><span id="loaderTyped"></span><span class="loader-cursor">|</span></p>
+      <p class="loader-welcome" id="loaderWelcome">Welcome to My Ground</p>
+      <p class="loader-label">Loading innings&hellip;</p>
+    </div>
+  </div>
+
+  <!-- All other components are injected here by js/components.js -->
+  <div id="app"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

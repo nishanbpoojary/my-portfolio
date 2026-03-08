@@ -1,0 +1,204 @@
+/* ─── Cricket Animations ─────────────────────────────────────── */
+
+/* Keyframes */
+@keyframes blink          { 50% { opacity: 0; } }
+@keyframes shimmer        { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+@keyframes pitch-line     { from { width: 0; } to { width: 100%; } }
+@keyframes pulse-ring     { 0%,100% { opacity: 0.25; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.04); } }
+@keyframes bounce-in      { 0% { transform: scale(0); opacity: 0; } 55% { transform: scale(1.12); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes stagger-ball   { 0% { transform: translate(-50%,-50%) translateY(-80px) rotate(0deg); opacity: 0; } 60% { transform: translate(-50%,-50%) translateY(8px) rotate(540deg); opacity: 1; } 80% { transform: translate(-50%,-50%) translateY(-12px) rotate(620deg); } 100% { transform: translate(-50%,-50%) translateY(0) rotate(720deg); opacity: 1; } }
+@keyframes slide-in-left  { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slide-in-right { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slide-up       { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fade-up        { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes text-reveal    { from { clip-path: inset(0 0 100% 0); opacity: 0; } to { clip-path: inset(0 0 0% 0); opacity: 1; } }
+@keyframes card-glow      { 0%,100% { box-shadow: 0 0 0 rgba(193,39,45,0); } 50% { box-shadow: 0 0 20px rgba(193,39,45,0.12); } }
+
+/* ── Progress Bar ─────────────────────────────────────────────── */
+#progressBar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pitch), var(--accent), var(--accent2));
+  z-index: 200;
+  transition: width 0.1s linear, opacity 0.3s ease;
+  box-shadow: 0 0 8px rgba(193,39,45,0.6);
+}
+
+/* ── Scroll To Top ────────────────────────────────────────────── */
+#scrollTop {
+  position: fixed;
+  bottom: 1.75rem;
+  right: 1.75rem;
+  z-index: 99;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FDF5E6;
+  box-shadow: 0 4px 18px rgba(193,39,45,0.4);
+  opacity: 0;
+  transform: translateY(16px) scale(0.85);
+  transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  pointer-events: none;
+}
+
+#scrollTop.visible       { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+#scrollTop:hover         { box-shadow: 0 6px 26px rgba(193,39,45,0.65); transform: translateY(-3px) scale(1.08); }
+#scrollTop:active        { transform: translateY(0) scale(0.95); }
+#scrollTop svg           { width: 17px; height: 17px; pointer-events: none; }
+
+#scrollTop.launching     { animation: btn-launch 0.5s ease forwards; }
+#scrollTop.launching svg { animation: arrow-shoot 0.5s ease forwards; }
+
+@keyframes btn-launch {
+  0%   { transform: translateY(0)    scale(1);    }
+  30%  { transform: translateY(-8px) scale(1.15); }
+  55%  { transform: translateY(-4px) scale(1.05); }
+  75%  { transform: translateY(-6px) scale(1.1);  }
+  100% { transform: translateY(0)    scale(1);    }
+}
+
+@keyframes arrow-shoot {
+  0%   { transform: translateY(0);     opacity: 1; }
+  40%  { transform: translateY(-10px); opacity: 0; }
+  41%  { transform: translateY(6px);   opacity: 0; }
+  100% { transform: translateY(0);     opacity: 1; }
+}
+
+/* ── Fade-in on Scroll ────────────────────────────────────────── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+  will-change: transform, opacity;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+/* Staggered card entrance */
+.innings-card:nth-child(1) { transition-delay: 0s;    }
+.innings-card:nth-child(2) { transition-delay: 0.08s; }
+.innings-card:nth-child(3) { transition-delay: 0.16s; }
+
+/* ── Scoreboard stats ─────────────────────────────────────────── */
+#stats {
+  padding: 80px clamp(16px, 5vw, 64px);
+  position: relative;
+  background: var(--about-bg);
+}
+
+#stats::before, #stats::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(27,94,32,0.2), transparent);
+}
+
+#stats::before { top: 0; }
+#stats::after  { bottom: 0; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.score-card {
+  text-align: center;
+  padding: 24px 14px;
+  background: var(--card-grad);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--transition), transform var(--transition),
+              background 0.4s ease, box-shadow var(--transition);
+  cursor: default;
+}
+
+.score-card:hover {
+  border-color: rgba(193,39,45,0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+[data-theme="light"] .score-card:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+}
+
+.score-card-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+}
+
+.stat-count {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1;
+  letter-spacing: -1px;
+  transition: color 0.4s ease;
+}
+
+.score-label {
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 1vw, 11px);
+  color: var(--accent2);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .hero-layout    { flex-direction: column !important; text-align: center; }
+  .hero-content   { text-align: center; }
+  .hero-description { margin: 0 auto 36px; }
+  .hero-cta       { justify-content: center; }
+  .hero-visual    { margin-top: 32px; }
+  .about-grid     { grid-template-columns: 1fr !important; }
+  .stats-grid     { grid-template-columns: repeat(2,1fr) !important; }
+  .innings-grid   { grid-template-columns: repeat(2,1fr) !important; }
+  .skills-layout  { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 768px) {
+  .innings-grid   { grid-template-columns: 1fr !important; }
+  .stats-grid     { grid-template-columns: repeat(2,1fr) !important; }
+}
+
+@media (max-width: 640px) {
+  .nav-links  { display: none; }
+  .hamburger  { display: flex; }
+  .hero-floating-balls { display: none; }
+  .hero-stumps, .hero-bat { display: none; }
+  .stats-grid   { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+  .innings-grid { grid-template-columns: 1fr !important; }
+  .skill-cats   { grid-template-columns: 1fr 1fr; }
+  .form-row     { grid-template-columns: 1fr; }
+  .contact-cards { gap: 10px; }
+  section { padding: 60px clamp(16px, 5vw, 24px); }
+  #stats, #innings { padding: 60px clamp(16px, 5vw, 24px); }
+  .hero-name { letter-spacing: -1px; }
+}
+
+@media (max-width: 380px) {
+  .skill-cats { grid-template-columns: 1fr; }
+  .contact-cards { flex-direction: column; align-items: center; }
+  .contact-card { width: 100%; }
+  .hero-cta { flex-direction: column; align-items: center; }
+}

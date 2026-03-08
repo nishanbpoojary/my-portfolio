@@ -1,0 +1,130 @@
+/* ─── Contact — New Innings ──────────────────────────────────── */
+#contact { text-align: center; }
+
+#contact .section-title { margin-bottom: 14px; }
+
+.contact-sub {
+  font-family: var(--font-body);
+  font-size: clamp(16px, 1.7vw, 19px);
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 580px;
+  margin: 0 auto 40px;
+  transition: color 0.4s ease;
+}
+
+/* Info cards row */
+.contact-cards {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.contact-card {
+  padding: 22px 28px;
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  text-align: center;
+  min-width: 160px;
+  transition: border-color var(--transition), transform var(--transition),
+              background 0.4s ease, box-shadow var(--transition);
+  cursor: pointer;
+}
+
+.contact-card:hover {
+  border-color: rgba(193,39,45,0.4);
+  transform: translateY(-4px);
+  background: var(--surface2);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+[data-theme="light"] .contact-card:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+}
+
+.contact-card-icon { font-size: 24px; margin-bottom: 8px; }
+
+.contact-card-label {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cream);
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+  transition: color 0.4s ease;
+}
+
+.contact-card-value {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  word-break: break-all;
+  transition: color 0.4s ease;
+}
+
+/* Contact form */
+.contact-form {
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 7px;
+  transition: color 0.4s ease;
+}
+
+.form-group input,
+.form-group textarea {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 12px 14px;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 16px;
+  outline: none;
+  transition: border-color var(--transition), background 0.4s ease, color 0.4s ease;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus { border-color: var(--accent); }
+
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--border); }
+
+[data-theme="light"] .form-group input::placeholder,
+[data-theme="light"] .form-group textarea::placeholder { color: #bbb; }
+
+.form-status {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: center;
+  letter-spacing: 1px;
+  min-height: 1.2rem;
+}
+
+.form-status.success { color: #4ade80; }
+.form-status.error   { color: var(--accent); }

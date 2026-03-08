@@ -1,0 +1,175 @@
+/* ─── Cricket Loader ─────────────────────────────────────────── */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #0A0A0A; /* always dark regardless of theme */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+  overflow: hidden;
+}
+
+/* Pitch line background */
+#loader::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 48px,
+    rgba(27,94,32,0.04) 48px,
+    rgba(27,94,32,0.04) 50px
+  );
+  pointer-events: none;
+}
+
+#loaderCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Cricket Ball Spinner ── */
+.loader-ring {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  animation: bowl-spin 1s linear infinite;
+  position: relative;
+}
+
+@keyframes bowl-spin {
+  to { transform: rotate(360deg); }
+}
+
+.loader-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.loader-ball-svg {
+  width: 90px;
+  height: 90px;
+  display: block;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.loader-check {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  color: #4ade80;
+  opacity: 0;
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  transition: opacity 0.2s ease;
+}
+
+/* Done state */
+.loader-ring.done { animation: none; }
+
+.loader-ring.done .loader-ball-svg {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.loader-ring.done .loader-check {
+  opacity: 1;
+  animation: draw-check 0.4s ease 0.15s forwards;
+}
+
+@keyframes draw-check { to { stroke-dashoffset: 0; } }
+
+/* ── Progress bar (pitch crease style) ── */
+.loader-bar-track {
+  width: 200px;
+  height: 3px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.loader-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--pitch), var(--accent));
+  border-radius: 2px;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 8px rgba(193,39,45,0.6);
+}
+
+/* ── Typed name ── */
+.loader-typed {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--cream);
+  min-height: 2.2rem;
+}
+
+.loader-cursor {
+  display: inline-block;
+  color: var(--accent);
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+/* ── Welcome message ── */
+.loader-welcome {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent2);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.loader-welcome.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Loading label ── */
+.loader-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  animation: loader-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes loader-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+body.loading { overflow: hidden; }

@@ -1,0 +1,99 @@
+/* ─── Skills — Tech Arsenal ──────────────────────────────────── */
+#skills {
+  background: var(--about-bg);
+}
+
+.skills-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Skill bars */
+.skill-bar { margin-bottom: 18px; }
+
+.skill-bar-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+
+.skill-bar-name {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--cream);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.4s ease;
+}
+
+.skill-bar-level {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent2);
+}
+
+.skill-bar-track {
+  height: 5px;
+  background: var(--surface2);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--pitch), var(--accent));
+  border-radius: 3px;
+  transition: width 1.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 0 8px rgba(193,39,45,0.35);
+}
+
+/* Category cards grid */
+.skill-cats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.skill-cat {
+  padding: 18px;
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  transition: border-color var(--transition), transform var(--transition),
+              background 0.4s ease, box-shadow var(--transition);
+  cursor: default;
+}
+
+.skill-cat:hover {
+  border-color: rgba(193,39,45,0.4);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+[data-theme="light"] .skill-cat:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+.skill-cat-icon { font-size: 20px; margin-bottom: 10px; }
+
+.skill-cat-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 7px;
+  letter-spacing: 0.5px;
+  transition: color 0.4s ease;
+}
+
+.skill-cat-items {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  transition: color 0.4s ease;
+}
