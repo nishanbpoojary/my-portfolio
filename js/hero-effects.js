@@ -124,7 +124,7 @@
   const svg = el('svg', {
     width: size, height: size,
     viewBox: `0 0 ${size} ${size}`,
-    style: 'overflow:visible;width:100%;height:100%',
+    style: 'overflow:hidden;width:100%;height:100%',
   });
 
   // Defs

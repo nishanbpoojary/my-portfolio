@@ -64,12 +64,6 @@
 
 @keyframes scanline { 0% { top: -5%; } 100% { top: 105%; } }
 
-/* Ball trajectory SVG overlay */
-.hero-trajectories {
-  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-  z-index: 2; pointer-events: none;
-}
-
 /* Particle canvas */
 .hero-canvas {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -83,7 +77,7 @@
   align-items: center;
   justify-content: space-between;
   gap: clamp(20px, 4vw, 56px);
-  padding: 40px clamp(20px, 5vw, 72px);
+  padding: 40px clamp(20px, 5vw, 64px);
   position: relative;
   z-index: 5;
 }
@@ -325,19 +319,42 @@
   margin-top: 2px;
 }
 
-/* ── RIGHT: Wagon Wheel ──────────────────────────────────────── */
+/* ── RIGHT: Cricket Scene ───────────────────────────────────── */
 .hero-right {
   flex: 0 0 auto;
+  width: clamp(320px, 42vw, 520px);
   position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-scene {
+  position: relative;
+  width: 100%;
+  min-height: 520px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+.hero-scene-ground {
+  position: absolute;
+  bottom: 0; left: 5%; right: 5%;
+  height: 140px;
+  background: radial-gradient(ellipse at 50% 100%, rgba(27,94,32,0.12) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
 .hero-wagon-outer {
-  position: relative;
-  width: clamp(260px, 30vw, 420px);
-  height: clamp(260px, 30vw, 420px);
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(300px, 36vw, 460px);
+  height: clamp(300px, 36vw, 460px);
+  z-index: 2;
   animation: wagonWheelEntry 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s both;
 }
 
@@ -345,16 +362,16 @@
   position: absolute;
   border-radius: 50%;
   border: 1px solid rgba(193,39,45,0.15);
-  animation: pulseRingOut 3s ease infinite;
+  animation: pulseRingOut 4s ease infinite;
   pointer-events: none;
 }
 
-.hero-wagon-ring-1 { inset: -20%; }
-.hero-wagon-ring-2 { inset: -10%; border-color: rgba(212,160,23,0.1); animation-delay: 1s; }
+.hero-wagon-ring-1 { inset: -16%; }
+.hero-wagon-ring-2 { inset: -8%; border-color: rgba(212,160,23,0.1); animation-delay: 1.5s; }
 
 @keyframes pulseRingOut {
-  0%   { transform: scale(1); opacity: 0.35; }
-  100% { transform: scale(1.8); opacity: 0; }
+  0%   { transform: scale(1); opacity: 0.3; }
+  100% { transform: scale(1.5); opacity: 0; }
 }
 
 .hero-wagon-svg {
@@ -362,12 +379,59 @@
   position: relative; z-index: 2;
 }
 
-/* Animated stumps */
-.hero-animated-stumps {
+/* ── Cricket Props ───────────────────────────────────────────── */
+
+/* Bat */
+.hero-prop-bat {
   position: absolute;
-  bottom: 0; right: -15%;
-  animation: stumpsSlideIn 0.8s ease 2s both;
+  bottom: 7%;
+  left: 3%;
+  width: clamp(46px, 4.6vw, 68px);
+  z-index: 4;
+  opacity: 0;
+  animation: batEntry 0.7s cubic-bezier(0.34,1.56,0.64,1) 1.8s forwards;
+  filter: drop-shadow(0 10px 22px rgba(0,0,0,0.55))
+          drop-shadow(0 0 14px rgba(212,160,23,0.15));
 }
+
+.hero-prop-bat-inner {
+  transform-origin: 50% 100%;
+  animation: batSway 5s ease-in-out 2.5s infinite;
+}
+
+.hero-prop-bat svg { width: 100%; height: auto; display: block; }
+
+/* Ball */
+.hero-prop-ball {
+  position: absolute;
+  top: 7%;
+  right: 5%;
+  width: clamp(48px, 5vw, 70px);
+  z-index: 4;
+  opacity: 0;
+  animation: ballEntry 0.6s cubic-bezier(0.34,1.56,0.64,1) 2.1s forwards;
+  filter: drop-shadow(0 14px 28px rgba(193,39,45,0.55))
+          drop-shadow(0 0 20px rgba(193,39,45,0.25));
+}
+
+.hero-prop-ball svg {
+  width: 100%; height: auto; display: block;
+  animation: ballFloat 3.5s ease-in-out 2.7s infinite;
+}
+
+/* Stumps */
+.hero-prop-stumps {
+  position: absolute;
+  bottom: 4%;
+  right: 4%;
+  width: clamp(62px, 6.5vw, 90px);
+  z-index: 4;
+  opacity: 0;
+  animation: stumpsEntry 0.7s ease 2.3s forwards;
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,0.65));
+}
+
+.hero-prop-stumps svg { width: 100%; height: auto; display: block; }
 
 /* ── Bottom ──────────────────────────────────────────────────── */
 .hero-bottom-crease {
@@ -396,7 +460,7 @@
   animation: descFade 0.5s ease calc(2.5s + var(--i, 0) * 0.1s) both;
 }
 
-/* ── New keyframes ───────────────────────────────────────────── */
+/* ── Keyframes ───────────────────────────────────────────────── */
 @keyframes nameSlide {
   from { transform: translateX(-80px); opacity: 0; filter: blur(8px); }
   to   { transform: translateX(0);     opacity: 1; filter: blur(0); }
@@ -419,13 +483,8 @@
 }
 
 @keyframes wagonWheelEntry {
-  from { transform: scale(0.3) rotate(-180deg); opacity: 0; }
-  to   { transform: scale(1)   rotate(0deg);   opacity: 1; }
-}
-
-@keyframes stumpsSlideIn {
-  from { opacity: 0; transform: translateX(50px); }
-  to   { opacity: 1; transform: translateX(0); }
+  from { transform: translate(-50%,-50%) scale(0.3) rotate(-180deg); opacity: 0; }
+  to   { transform: translate(-50%,-50%) scale(1)   rotate(0deg);   opacity: 1; }
 }
 
 @keyframes borderGlow {
@@ -440,6 +499,33 @@
 
 @keyframes descFade {
   from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes batEntry {
+  from { opacity: 0; transform: translateX(-28px) translateY(12px); }
+  to   { opacity: 1; transform: translateX(0) translateY(0); }
+}
+
+@keyframes batSway {
+  0%   { transform: rotate(26deg); }
+  38%  { transform: rotate(22deg) translateY(-5px); }
+  72%  { transform: rotate(29deg) translateY(2px); }
+  100% { transform: rotate(26deg); }
+}
+
+@keyframes ballEntry {
+  from { opacity: 0; transform: scale(0.3) translateY(-32px); }
+  to   { opacity: 1; transform: scale(1)   translateY(0); }
+}
+
+@keyframes ballFloat {
+  0%, 100% { transform: translateY(0)    rotate(0deg); }
+  50%       { transform: translateY(-18px) rotate(210deg); }
+}
+
+@keyframes stumpsEntry {
+  from { opacity: 0; transform: translateY(22px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -517,27 +603,71 @@
   border-color: rgba(212,160,23,0.15);
 }
 
+[data-theme="light"] .hero-scene-ground {
+  background: radial-gradient(ellipse at 50% 100%, rgba(27,94,32,0.08) 0%, transparent 70%);
+}
+
+[data-theme="light"] .hero-prop-ball {
+  filter: drop-shadow(0 14px 28px rgba(193,39,45,0.35))
+          drop-shadow(0 0 16px rgba(193,39,45,0.18));
+}
+
+[data-theme="light"] .hero-prop-bat {
+  filter: drop-shadow(0 10px 22px rgba(0,0,0,0.25))
+          drop-shadow(0 0 12px rgba(212,160,23,0.12));
+}
+
+[data-theme="light"] .hero-prop-stumps {
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,0.3));
+}
+
 /* ── Responsive ──────────────────────────────────────────────── */
 @media (max-width: 1024px) {
-  .hero-main         { flex-direction: column; text-align: center; padding: 80px 24px 40px; }
-  .hero-left         { align-items: center; }
-  .hero-description  { margin: 0 auto 32px; }
-  .hero-cta          { justify-content: center; }
-  .hero-stat-strip   { justify-content: center; }
-  .hero-wagon-outer  { width: 300px; height: 300px; }
-  .hero-animated-stumps { display: none; }
-  .hero-pitch-strip  { display: none; }
+  .hero-main          { flex-direction: column; text-align: center; padding: 80px 24px 40px; }
+  .hero-left          { align-items: center; }
+  .hero-right         { width: 100%; max-width: 420px; }
+  .hero-scene         { min-height: 380px; }
+  .hero-description   { margin: 0 auto 32px; }
+  .hero-cta           { justify-content: center; }
+  .hero-stat-strip    { justify-content: center; }
+  .hero-wagon-outer   { width: 280px; height: 280px; }
+  .hero-prop-bat      { width: 40px; left: 4%; bottom: 5%; }
+  .hero-prop-ball     { width: 44px; right: 4%; top: 5%; }
+  .hero-prop-stumps   { width: 58px; right: 3%; bottom: 2%; }
+  .hero-pitch-strip   { display: none; }
+}
+
+@media (max-width: 768px) {
+  .hero-right         { max-width: 360px; }
+  .hero-scene         { min-height: 320px; }
+  .hero-wagon-outer   { width: 240px; height: 240px; }
+  .hero-prop-bat      { width: 34px; }
+  .hero-prop-ball     { width: 38px; }
+  .hero-prop-stumps   { width: 50px; }
 }
 
 @media (max-width: 640px) {
-  .hero-name-first   { font-size: clamp(40px, 10vw, 64px); letter-spacing: 2px; }
-  .hero-name-last    { font-size: clamp(48px, 11vw, 72px); }
-  .hero-description  { font-size: 16px; }
-  .hero-wagon-outer  { width: 220px; height: 220px; }
-  .hero-cta          { flex-direction: column; align-items: center; }
-  .hero-btn-primary, .hero-btn-ghost { width: 100%; max-width: 260px; justify-content: center; }
-  .hero-floodlight   { display: none; }
-  .hero-tech-strip   { gap: 16px; }
-  .hero-stat-strip   { gap: 20px; }
-  .hero-stat-val     { font-size: 22px; }
+  .hero-name-first    { font-size: clamp(40px, 10vw, 64px); letter-spacing: 2px; }
+  .hero-name-last     { font-size: clamp(48px, 11vw, 72px); }
+  .hero-description   { font-size: 16px; }
+  .hero-right         { max-width: 300px; }
+  .hero-scene         { min-height: 280px; }
+  .hero-wagon-outer   { width: 200px; height: 200px; }
+  .hero-prop-bat      { display: none; }
+  .hero-prop-stumps   { width: 44px; right: 2%; }
+  .hero-prop-ball     { width: 34px; right: 2%; top: 4%; }
+  .hero-cta           { flex-direction: column; align-items: center; }
+  .hero-btn-primary,
+  .hero-btn-ghost     { width: 100%; max-width: 260px; justify-content: center; }
+  .hero-floodlight    { display: none; }
+  .hero-tech-strip    { gap: 16px; }
+  .hero-stat-strip    { gap: 20px; }
+  .hero-stat-val      { font-size: 22px; }
+}
+
+@media (max-width: 400px) {
+  .hero-scene         { min-height: 240px; }
+  .hero-wagon-outer   { width: 180px; height: 180px; }
+  .hero-prop-stumps   { display: none; }
+  .hero-prop-ball     { width: 30px; }
 }
