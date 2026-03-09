@@ -653,7 +653,7 @@
   .hero-right         { max-width: 300px; }
   .hero-scene         { min-height: 280px; }
   .hero-wagon-outer   { width: 200px; height: 200px; }
-  .hero-prop-bat      { display: none; }
+  .hero-prop-bat      { width: 26px; left: 2%; bottom: 4%; }
   .hero-prop-stumps   { width: 44px; right: 2%; }
   .hero-prop-ball     { width: 34px; right: 2%; top: 4%; }
   .hero-cta           { flex-direction: column; align-items: center; }
