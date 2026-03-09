@@ -59,9 +59,9 @@ export default `
         </div>
         <h3 class="innings-title">Violent Content Detection in Videos</h3>
         <p class="innings-desc">
-          Published ML research implementing a hybrid 3D CNN + Shallow Neural Network model for
-          multimodal violent content detection in videos — contributing to automated content
-          moderation pipelines.
+          Developed a hybrid 3D CNN + Shallow Neural Network model for multimodal violent content
+          detection in videos, achieving high accuracy and precision — contributing to automated
+          content moderation pipelines.
         </p>
         <div class="innings-cta">
           <span>&#128065; VIEW INNINGS</span>

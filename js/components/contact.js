@@ -15,20 +15,20 @@ export default `
         <div class="contact-card-label">Email</div>
         <div class="contact-card-value">nishanbpoojary3@gmail.com</div>
       </div>
-      <div class="contact-card" onclick="window.open('https://www.linkedin.com/in/nishan-b-poojary','_blank')">
+      <div class="contact-card" onclick="window.open('https://www.linkedin.com/in/nishanbpoojary/','_blank')">
         <div class="contact-card-icon">&#128279;</div>
         <div class="contact-card-label">LinkedIn</div>
-        <div class="contact-card-value">nishan-b-poojary</div>
+        <div class="contact-card-value">nishanbpoojary</div>
       </div>
       <div class="contact-card" onclick="window.location.href='tel:+919353626903'">
         <div class="contact-card-icon">&#128222;</div>
         <div class="contact-card-label">Phone</div>
         <div class="contact-card-value">+91 93536 26903</div>
       </div>
-      <div class="contact-card" onclick="window.open('https://github.com/nishan-b-poojary','_blank')">
+      <div class="contact-card" onclick="window.open('https://github.com/nishanbpoojary','_blank')">
         <div class="contact-card-icon">&#9000;</div>
         <div class="contact-card-label">GitHub</div>
-        <div class="contact-card-value">nishan-b-poojary</div>
+        <div class="contact-card-value">nishanbpoojary</div>
       </div>
     </div>
 

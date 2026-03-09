@@ -61,20 +61,22 @@ const fadeObserver = new IntersectionObserver(
 document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
 
 /* ─── Skill Bar Animation ────────────────────────────────────── */
-const skillObserver = new IntersectionObserver(
-  entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        const level = e.target.getAttribute('data-level') || '0';
-        e.target.style.width = level + '%';
-        skillObserver.unobserve(e.target);
-      }
-    });
-  },
-  { threshold: 0.3 }
-);
+const skillBarsContainer = document.querySelector('.skill-bars');
 
-document.querySelectorAll('.skill-bar-fill').forEach(el => skillObserver.observe(el));
+if (skillBarsContainer) {
+  const skillObserver = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        skillBarsContainer.querySelectorAll('.skill-bar-fill').forEach(el => {
+          el.style.width = (el.getAttribute('data-level') || '0') + '%';
+        });
+        skillObserver.disconnect();
+      }
+    },
+    { threshold: 0.1 }
+  );
+  skillObserver.observe(skillBarsContainer);
+}
 
 /* ─── Stats Counter Animation ────────────────────────────────── */
 function animateCounter(el) {

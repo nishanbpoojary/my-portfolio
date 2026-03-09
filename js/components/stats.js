@@ -19,8 +19,8 @@ export default `
       </div>
       <div class="score-card fade-in">
         <div class="score-card-top"></div>
-        <div class="stat-count" data-target="1" data-suffix="">0</div>
-        <div class="score-label">Publication</div>
+        <div class="stat-count" data-target="6" data-suffix="+">0</div>
+        <div class="score-label">Certifications</div>
       </div>
     </div>
   </div>
